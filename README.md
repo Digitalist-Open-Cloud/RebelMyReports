@@ -65,6 +65,25 @@ System > Invalidate My Reports: choose all or some reports, a day, week, month, 
 range, and all data or that of one segment. The data is built again the next time reports are
 archived.
 
+## Importing from CustomReports
+
+To create a report for each report of the CustomReports plugin, in the same database:
+
+```sh
+./console rebelmyreports:import-customreports --dry-run
+./console rebelmyreports:import-customreports
+./console rebelmyreports:import-customreports --idsite=3
+```
+
+`--dry-run` checks the reports without creating them and tells which ones cannot be created,
+for example because of a metric this plugin does not have. Deleted reports are left out and
+paused reports stay paused. Running the import again creates the reports again.
+
+Archived data is not copied: the reports are archived from the raw data that is still there.
+A page that CustomReports made is named after the first report imported to it. Dashboard
+widgets and scheduled reports keep pointing at the reports of CustomReports. The CustomReports
+table is only read.
+
 ## Limits
 
 A super user sets them under Administration > System > General settings, in the RebelMyReports
