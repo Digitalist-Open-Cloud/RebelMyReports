@@ -128,7 +128,7 @@ class ImportCustomReports extends ConsoleCommand
         }
 
         if ($subcategory === '') {
-            $ownPage = GetReportData::OWN_PAGE_PREFIX . $idMyReport;
+            $ownPage = GetReportData::getSubcategoryIdOf($reportManager->getReport($idSite, $idMyReport));
             // Other reports name the page by the ID of this report, or by the name they share.
             $this->pages[$pageKey . $row['idcustomreport']] = $ownPage;
             if ($sourcePage !== '') {

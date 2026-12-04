@@ -78,14 +78,14 @@ class RebelMyReports extends Plugin
 
         foreach ($reports as $report) {
             $id = GetReportData::getSubcategoryIdOf($report);
-            if (isset($added[$id]) || strpos($id, GetReportData::OWN_PAGE_PREFIX) !== 0) {
+            $idOwner = GetReportData::getPageOwnerIdOf($report);
+            if (isset($added[$id]) || $idOwner === 0) {
                 // Shown on a page that exists without this plugin, or the page was added already.
                 continue;
             }
             $added[$id] = true;
 
             // The page is named after the report it was created for, while that report exists.
-            $idOwner = (int) substr($id, strlen(GetReportData::OWN_PAGE_PREFIX));
             $owner = $reports[$idOwner] ?? $report;
 
             $subcategory = new Subcategory();

@@ -64,7 +64,7 @@ class ImportCustomReportsTest extends ConsoleCommandTestCase
         $this->assertArrayNotHasKey('Deleted', $reports);
         $this->assertCount(8, (new Model())->getAllReports());
 
-        $pageOf = fn (string $name) => GetReportData::OWN_PAGE_PREFIX . $reports[$name]['idreport'];
+        $pageOf = fn (string $name) => GetReportData::getSubcategoryIdOf($reports[$name]);
         $this->assertSame(['', ''], [$reports['Pages']['category'], $reports['Pages']['subcategory']]);
         $this->assertSame(['Actions.PageUrl'], $reports['Pages']['dimensions']);
         $this->assertSame($pageOf('Pages'), $reports['On the page of 10']['subcategory']);

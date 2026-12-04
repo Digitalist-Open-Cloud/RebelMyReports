@@ -46,7 +46,28 @@ class GetReportData extends Report
      */
     public static function getSubcategoryIdOf(array $report): string
     {
-        return $report['subcategory'] !== '' ? $report['subcategory'] : self::OWN_PAGE_PREFIX . $report['idreport'];
+        if ($report['subcategory'] !== '') {
+            return $report['subcategory'];
+        }
+
+        // Core folds the numbered pages of a category into a drop-down when there are many.
+        // Only in our own category, where no page of another plugin has a number.
+        return $report['category'] === '' ? (string) $report['idreport'] : self::OWN_PAGE_PREFIX . $report['idreport'];
+    }
+
+    /**
+     * Returns the ID of the report the page of the report was made for, or 0 for a page that
+     * exists without this plugin.
+     */
+    public static function getPageOwnerIdOf(array $report): int
+    {
+        $id = self::getSubcategoryIdOf($report);
+
+        if (strpos($id, self::OWN_PAGE_PREFIX) === 0) {
+            return (int) substr($id, strlen(self::OWN_PAGE_PREFIX));
+        }
+
+        return $report['category'] === '' && ctype_digit($id) ? (int) $id : 0;
     }
 
     protected function init()

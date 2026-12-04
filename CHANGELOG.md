@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.3] - 2026-12-04
+
+### Changed
+
+- With more than five report pages in "My Reports", the menu shows them in a drop-down with a search, as Matomo does for goals. The page of a report in "My Reports" is now named by the number of the report, so a saved link to such a page has to be made again.
+- The list of reports fits its box: long names of dimensions and metrics are cut and shown in full when pointed at, "Created" and "Updated" share a column, and a report for all websites is marked next to its name.
+
 ## [5.0.2] - 2026-11-30
 
 ### Added
