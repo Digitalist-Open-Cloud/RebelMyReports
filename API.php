@@ -479,7 +479,8 @@ class API extends \Piwik\Plugin\API
         foreach ($this->reportManager->getPages($idSite) as $category) {
             $pages = [];
             foreach ($category['pages'] as $id => $name) {
-                $pages[] = ['id' => $id, 'name' => $name];
+                // PHP turns the array key of a numbered page into an integer.
+                $pages[] = ['id' => (string) $id, 'name' => $name];
             }
             $categories[] = ['id' => $category['id'], 'name' => $category['name'], 'pages' => $pages];
         }

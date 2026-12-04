@@ -25,20 +25,20 @@
       <table v-content-table v-show="!isLoading">
         <thead>
           <tr>
-            <th></th>
-            <th>{{ translate('General_Name') }}</th>
-            <th>{{ translate('RebelMyReports_Dimensions') }}</th>
+            <th class="myReportsList__handleCell"></th>
+            <th class="myReportsList__nameCell">{{ translate('General_Name') }}</th>
+            <th class="myReportsList__dimensionsCell">
+              {{ translate('RebelMyReports_Dimensions') }}
+            </th>
             <th>{{ translate('General_Metrics') }}</th>
-            <th>{{ translate('RebelMyReports_AvailableFor') }}</th>
-            <th>{{ translate('RebelMyReports_ArchivedData') }}</th>
-            <th>{{ translate('RebelMyReports_Created') }}</th>
-            <th>{{ translate('RebelMyReports_Updated') }}</th>
-            <th>{{ translate('General_Actions') }}</th>
+            <th class="myReportsList__dataCell">{{ translate('RebelMyReports_ArchivedData') }}</th>
+            <th class="myReportsList__updatedCell">{{ translate('RebelMyReports_Updated') }}</th>
+            <th class="myReportsList__actions">{{ translate('General_Actions') }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-if="!visibleReports.length">
-            <td colspan="9">
+            <td colspan="7">
               {{ translate(reports.length
                 ? 'General_SearchNoResults'
                 : 'RebelMyReports_NoReportsYet') }}
@@ -68,18 +68,27 @@
                 :href="reportUrl(report)"
                 :title="translate('RebelMyReports_ViewReport')"
               >{{ decode(report.name) }}</a>
-              <span class="myReportsList__chip" v-if="report.paused">
+              <span class="myReportsList__chip myReportsList__chip--state" v-if="report.paused">
                 {{ translate('RebelMyReports_Paused') }}
               </span>
-              <span class="myReportsList__description" v-if="report.description">
-                {{ decode(report.description) }}
+              <span
+                class="myReportsList__chip myReportsList__chip--state"
+                v-if="report.idsite === 0"
+              >
+                {{ translate('RebelMyReports_AllWebsites') }}
               </span>
+              <span
+                class="myReportsList__description myReportsList__description--clamped"
+                v-if="report.description"
+                :title="decode(report.description)"
+              >{{ decode(report.description) }}</span>
             </td>
             <td>
               <span
                 class="myReportsList__chip"
                 v-for="id in report.dimensions"
                 :key="id"
+                :title="dimensionNames[id] || id"
               >{{ dimensionNames[id] || id }}</span>
               <span class="myReportsList__none" v-if="!report.dimensions.length">
                 {{ report.report_type === 'keyfigure'
@@ -92,12 +101,8 @@
                 class="myReportsList__chip myReportsList__chip--metric"
                 v-for="id in report.metrics"
                 :key="id"
+                :title="metricNames[id] || id"
               >{{ metricNames[id] || id }}</span>
-            </td>
-            <td>
-              {{ report.idsite === 0
-                ? translate('RebelMyReports_AllWebsites')
-                : translate('RebelMyReports_ThisWebsite') }}
             </td>
             <td>
               <template v-if="statusById[report.idreport]">
@@ -120,15 +125,11 @@
                 >{{ problemText(statusById[report.idreport]) }}</span>
               </template>
             </td>
-            <td>
-              <span class="myReportsList__date">{{ report.created_date.slice(0, 10) }}</span>
-              <span class="myReportsList__description">{{ report.created_by }}</span>
-            </td>
-            <td>
-              <template v-if="report.updated_date !== report.created_date">
-                <span class="myReportsList__date">{{ report.updated_date.slice(0, 10) }}</span>
-                <span class="myReportsList__description">{{ report.updated_by }}</span>
-              </template>
+            <td :title="createdText(report)">
+              <span class="myReportsList__date">{{ report.updated_date.slice(0, 10) }}</span>
+              <span class="myReportsList__description myReportsList__user">
+                {{ report.updated_by || report.created_by }}
+              </span>
             </td>
             <td class="myReportsList__actions">
               <button
@@ -278,6 +279,10 @@ export default defineComponent({
     },
     canManage(report: Report): boolean {
       return report.idsite !== 0 || Matomo.hasSuperUserAccess;
+    },
+    createdText(report: Report): string {
+      const created = `${translate('RebelMyReports_Created')}: ${report.created_date.slice(0, 10)}`;
+      return report.created_by ? `${created}, ${report.created_by}` : created;
     },
     reportUrl(report: Report): string {
       const query = MatomoUrl.stringify({

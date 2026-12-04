@@ -95,7 +95,7 @@ describe('RebelMyReports', function () {
     });
 
     it('should show the data of the report on its page', async function () {
-        await page.goto(pageUrl('RebelMyReports_page_1'));
+        await page.goto(pageUrl('1'));
         await page.waitForSelector('.dataTable td.label');
         await page.waitForNetworkIdle();
 
@@ -115,7 +115,7 @@ describe('RebelMyReports', function () {
         const bars = await page.evaluate(() => document.querySelectorAll('.myReportPreview__bar').length);
         await save();
 
-        await page.goto(pageUrl('RebelMyReports_page_1'));
+        await page.goto(pageUrl('1'));
         await page.waitForSelector('.piwik-graph');
 
         expect(bars).to.equal(2);
@@ -182,5 +182,29 @@ describe('RebelMyReports', function () {
         await page.waitForNetworkIdle();
 
         expect(await reportNames()).to.not.include('Resolutions');
+    });
+
+    it('should fold the pages into a drop-down when there are more than five', async function () {
+        const reports = [
+            ['Pages with a long name that goes on', ['Actions.PageTitle', 'Actions.PageUrl'], ['nb_visits', 'bounce_rate', 'goal_1_conversion', 'goal_1_conversion_uniq_visitors_rate']],
+            ['Countries', ['UserCountry.Country', 'DevicesDetection.DeviceType'], ['nb_visits', 'nb_uniq_visitors']],
+            ['Devices', ['DevicesDetection.DeviceType'], ['nb_uniq_visitors']],
+            ['Referrers', ['Referrers.ReferrerType', 'Referrers.ReferrerName'], ['nb_visits', 'nb_visits_converted', 'visits_conversion_rate']],
+            ['Events', ['Events.EventCategory', 'Events.EventAction', 'Events.EventName'], ['hits', 'nb_visits']],
+            ['Browsers', ['DevicesDetection.BrowserName'], ['nb_visits']],
+        ];
+        for (const [name, dimensions, metrics] of reports) {
+            await testEnvironment.callApi('RebelMyReports.addReport', {
+                idSite: 1, name, reportType: 'table', dimensions, metrics, description: `${name} of the visits`,
+            });
+        }
+        await openManagePage();
+
+        const menu = '#secondNavBar .menuTab:has(.rebelMyReportsIcon)';
+        const direct = await page.evaluate((selector) => [...$(`${selector} > ul > li > a.item`)]
+            .map((item) => item.textContent.trim()), menu);
+        const grouped = await page.evaluate((selector) => $(`${selector} .menuDropdown a.item`).length, menu);
+        expect(direct).to.deep.equal(['Manage reports']);
+        expect(grouped).to.be.above(5);
     });
 });

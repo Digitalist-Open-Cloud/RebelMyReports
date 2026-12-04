@@ -269,7 +269,7 @@ class ApiTest extends IntegrationTestCase
         $this->assertSame('Visitors', $categories['General_Visitors']['name']);
         $this->assertContains(['id' => 'General_Overview', 'name' => 'Overview'], $categories['General_Visitors']['pages']);
         $this->assertSame(
-            [['id' => "RebelMyReports_page_$idMyReport", 'name' => 'Resolutions']],
+            [['id' => (string) $idMyReport, 'name' => 'Resolutions']],
             $categories['RebelMyReports_MyReports']['pages']
         );
     }
