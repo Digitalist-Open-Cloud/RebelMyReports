@@ -1,11 +1,11 @@
 {
     "name": "RebelMyReports",
     "description": "Build your own reports from any combination of dimensions and metrics.",
-    "version": "5.0.3",
+    "version": "6.0.0",
     "theme": false,
     "require": {
-        "php": ">=7.4.0",
-        "matomo": ">=5.14.1,<6.0.0-b1"
+        "php": ">=8.1.0",
+        "matomo": ">=6.0.0-b1,<7.0.0-b1"
     },
     "authors": [
         {

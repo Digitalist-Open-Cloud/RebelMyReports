@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Requires Matomo 6 and PHP 8.1.
+
 ## [5.0.3] - 2026-12-04
 
 ### Changed
