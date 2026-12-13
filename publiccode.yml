@@ -1,0 +1,45 @@
+publiccodeYmlVersion: "0"
+
+name: "Rebel My Reports"
+url: "https://github.com/Digitalist-Open-Cloud/RebelMyReports"
+platforms:
+  - web
+categories:
+  - data-analytics
+  - business-intelligence
+developmentStatus: stable
+softwareType: addon
+
+organisation:
+  uri: "https://digitalist.cloud"
+  name: Digitalist Open Cloud
+
+description:
+  en:
+    shortDescription: "Build your own Matomo reports from any combination of dimensions and metrics."
+    longDescription: |
+      Rebel My Reports is a plugin for Matomo for custom reports. A report can be a table of
+      nested dimensions with any number of metrics, an evolution of metrics over time or a key
+      figure. The reports are archived like Matomo's own, so they load fast and work with
+      segments, date ranges, exports, dashboards and scheduled reports.
+    features:
+      - "Tables, evolution graphs and key figures"
+      - "Calculated metrics from a formula"
+      - "Segment filters, metric filters, sorting and row limits"
+      - "Value groups that count several values as one row"
+      - "Works with segments, exports, dashboards and scheduled reports"
+
+legal:
+  license: GPL-3.0-or-later
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Digitalist Open Cloud
+      email: cloud@digitalist.com
+
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - sv
