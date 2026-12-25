@@ -174,7 +174,6 @@ class ArchiveTest extends ConsoleCommandTestCase
 
         // The week is archived again as a whole, like core does while a week is going on.
         Db::query('DELETE FROM ' . Common::prefixTable('archive_numeric_2024_03') . ' WHERE period = 2');
-        Archive::clearStaticCache();
         Cache::getTransientCache()->flushAll();
         Access::doAsSuperUser($getVisits);
 
